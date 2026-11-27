@@ -12,7 +12,8 @@ type ContactSource =
   | "footer"
   | "hero"
   | "filter_page"
-  | "guides";
+  | "guides"
+  | "landing";
 
 interface WhatsAppParams {
   message?: string;

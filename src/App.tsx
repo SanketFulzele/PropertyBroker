@@ -1,6 +1,6 @@
 
 import { lazy, Suspense } from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 import WhatsAppFloat from "./components/WhatsAppFloat";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -13,6 +13,16 @@ import MetaPixel from "./components/MetaPixel";
 
 const GuidesPage = lazy(() => import("./pages/GuidesPage"));
 const GuideDetailPage = lazy(() => import("./pages/GuideDetailPage"));
+const BesaPlotsLanding = lazy(() => import("./pages/BesaPlotsLanding"));
+
+// Ad landing pages render without the site navbar, footer and floating WhatsApp button.
+const LANDING_ROUTES = ["/besa-plots"];
+
+function Chrome({ children }: { children: React.ReactNode }) {
+  const { pathname } = useLocation();
+  if (LANDING_ROUTES.includes(pathname.replace(/\/+$/, ""))) return null;
+  return <>{children}</>;
+}
 
 function LazyFallback() {
   return (
@@ -27,9 +37,17 @@ export default function App() {
     <Router>
       <MetaPixel />
       <ScrollToTop />
-      <Navbar />
+      <Chrome><Navbar /></Chrome>
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route
+          path="/besa-plots"
+          element={
+            <Suspense fallback={<LazyFallback />}>
+              <BesaPlotsLanding />
+            </Suspense>
+          }
+        />
         <Route path="/privacy-policy" element={<Privacy />} />
         <Route path="/property-list" element={<FilterPage />} />
         <Route path="/property/:slug" element={<PropertyDetailsPage />} />
@@ -50,8 +68,10 @@ export default function App() {
           }
         />
       </Routes>
-      <Footer />
-      <WhatsAppFloat />
+      <Chrome>
+        <Footer />
+        <WhatsAppFloat />
+      </Chrome>
     </Router>
   );
 }
