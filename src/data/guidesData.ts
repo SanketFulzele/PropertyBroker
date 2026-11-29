@@ -63,7 +63,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     readingTime: "8 min read",
     publishDate: "July 10, 2026",
     coverImage: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80",
-    author: "PropertyBroker Team",
+    author: "Property Broker Nagpur Team",
     tags: ["Buying", "First-Time Buyer", "Nagpur"],
     featured: true,
     content: [
@@ -104,7 +104,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     readingTime: "6 min read",
     publishDate: "July 5, 2026",
     coverImage: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80",
-    author: "PropertyBroker Team",
+    author: "Property Broker Nagpur Team",
     tags: ["Buying", "Property Type", "Decision"],
     featured: false,
     content: [
@@ -134,7 +134,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     readingTime: "10 min read",
     publishDate: "July 12, 2026",
     coverImage: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80",
-    author: "PropertyBroker Team",
+    author: "Property Broker Nagpur Team",
     tags: ["Investment", "Nagpur", "Localities"],
     featured: false,
     content: [
@@ -170,7 +170,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     readingTime: "7 min read",
     publishDate: "June 28, 2026",
     coverImage: "https://images.unsplash.com/photo-1554469384-e58fac16e23a?w=800&q=80",
-    author: "PropertyBroker Team",
+    author: "Property Broker Nagpur Team",
     tags: ["Investment", "Rental", "Income"],
     featured: false,
     content: [
@@ -200,7 +200,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     readingTime: "5 min read",
     publishDate: "July 8, 2026",
     coverImage: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&q=80",
-    author: "PropertyBroker Team",
+    author: "Property Broker Nagpur Team",
     tags: ["Home Loan", "Documents", "Checklist"],
     featured: false,
     content: [
@@ -230,7 +230,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     readingTime: "6 min read",
     publishDate: "July 1, 2026",
     coverImage: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&q=80",
-    author: "PropertyBroker Team",
+    author: "Property Broker Nagpur Team",
     tags: ["Home Loan", "Eligibility", "Finance"],
     featured: false,
     content: [
@@ -260,7 +260,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     readingTime: "9 min read",
     publishDate: "July 15, 2026",
     coverImage: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=800&q=80",
-    author: "PropertyBroker Team",
+    author: "Property Broker Nagpur Team",
     tags: ["Legal", "RERA", "Rights"],
     featured: false,
     content: [
@@ -291,7 +291,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     readingTime: "7 min read",
     publishDate: "June 20, 2026",
     coverImage: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&q=80",
-    author: "PropertyBroker Team",
+    author: "Property Broker Nagpur Team",
     tags: ["Legal", "Registration", "Maharashtra"],
     featured: false,
     content: [
@@ -321,7 +321,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     readingTime: "6 min read",
     publishDate: "July 3, 2026",
     coverImage: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80",
-    author: "PropertyBroker Team",
+    author: "Property Broker Nagpur Team",
     tags: ["Selling", "Tips", "Marketing"],
     featured: false,
     content: [
@@ -351,7 +351,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     readingTime: "5 min read",
     publishDate: "June 25, 2026",
     coverImage: "https://images.unsplash.com/photo-1560520653-9e0e4c89eb11?w=800&q=80",
-    author: "PropertyBroker Team",
+    author: "Property Broker Nagpur Team",
     tags: ["Selling", "Valuation", "Pricing"],
     featured: false,
     content: [
@@ -377,7 +377,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     readingTime: "7 min read",
     publishDate: "July 14, 2026",
     coverImage: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&q=80",
-    author: "PropertyBroker Team",
+    author: "Property Broker Nagpur Team",
     tags: ["First-Time Buyer", "Mistakes", "Advice"],
     featured: false,
     content: [
@@ -411,7 +411,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     readingTime: "8 min read",
     publishDate: "July 7, 2026",
     coverImage: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80",
-    author: "PropertyBroker Team",
+    author: "Property Broker Nagpur Team",
     tags: ["First-Time Buyer", "Checklist", "Planning"],
     featured: false,
     content: [

@@ -69,7 +69,7 @@ export default function WhyUsSection() {
               margin: "0 0 16px",
             }}
           >
-            Why Choose PropertyBroker?
+            Why Choose Property Broker Nagpur?
           </h2>
 
           <p

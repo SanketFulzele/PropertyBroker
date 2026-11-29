@@ -29,14 +29,16 @@ function WaBtn({ className = "", label = "WhatsApp Us", message }: { className?:
 export default function GhogliLandLanding() {
   useEffect(() => {
     const prev = document.title;
-    document.title = "3.5 Acres Land at Ghogli, Kalmeshwar – ₹48 Lakhs/Acre | PropertyBroker Nagpur";
+    document.title = "3.5 Acres Land at Ghogli, Kalmeshwar – ₹48 Lakhs/Acre | Property Broker Nagpur";
     return () => { document.title = prev; };
   }, []);
 
   return (
     <div className="lp">
       <header className="lp-header">
-        <Logo size="sm" />
+        <Link to="/" className="lp-home-link" aria-label="Property Broker Nagpur - Home">
+          <Logo size="sm" />
+        </Link>
         <div className="lp-header-actions">
           <a href={waHref()} target="_blank" rel="noopener noreferrer" onClick={trackWhatsApp} className="lp-icon-btn lp-icon-btn--wa" aria-label="WhatsApp us">
             <MessageCircle size={20} />
@@ -184,9 +186,11 @@ export default function GhogliLandLanding() {
 
       <footer className="lp-footer">
         <div className="lp-wrap">
-          <Logo size="sm" style={{ justifyContent: "center" }} />
+          <Link to="/" className="lp-home-link" aria-label="Property Broker Nagpur - Home">
+            <Logo size="sm" style={{ justifyContent: "center" }} />
+          </Link>
           <p>Details, prices and availability are indicative and subject to change.</p>
-          <p><Link to="/privacy-policy">Privacy Policy</Link> · © {new Date().getFullYear()} PropertyBroker Nagpur</p>
+          <p><Link to="/privacy-policy">Privacy Policy</Link> · © {new Date().getFullYear()} Property Broker Nagpur</p>
         </div>
       </footer>
 

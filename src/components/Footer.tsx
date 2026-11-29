@@ -50,7 +50,7 @@ export default function Footer() {
         <div className="footer-grid">
           <div className="footer-logo-section">
             <div className="footer-logo">
-              <Logo size="md" />
+              <Logo size="md" tone="light" />
             </div>
 
             <p className="footer-description">
@@ -81,7 +81,7 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <p className="footer-copyright">
-            © {year} PropertyBroker. All rights reserved.
+            © {year} Property Broker Nagpur. All rights reserved.
           </p>
 
           <p className="footer-made">

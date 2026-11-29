@@ -1,47 +1,44 @@
+import logoDark from "../assets/logo.png";
+import logoLight from "../assets/logo-light.png";
+import "../styles/logo.css";
+
+// tone="dark"  → for light backgrounds (navy text + full-colour emblem)
+// tone="light" → for dark backgrounds (white text + light emblem)
 const Logo = ({
   size = "md",
+  tone = "dark",
   style = {},
 }: {
   size?: "sm" | "md" | "lg";
+  tone?: "dark" | "light";
   style?: React.CSSProperties;
 }) => {
   const dimensions = {
-    sm: { icon: 32, fontSize: 13, text: 14 },
-    md: { icon: 38, fontSize: 15, text: 16 },
-    lg: { icon: 44, fontSize: 17, text: 18 },
+    sm: { img: 34, text: 15 },
+    md: { img: 46, text: 19 },
+    lg: { img: 54, text: 22 },
   };
-
-  const { icon, fontSize, text } = dimensions[size];
+  const { img, text } = dimensions[size];
 
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 10, ...style }}>
-      <div
-        style={{
-          width: icon,
-          height: icon,
-          borderRadius: "50%",
-          background: "linear-gradient(135deg, #2563eb, #1d4ed8)",
-          color: "#fff",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          fontFamily: "'Playfair Display', Georgia, serif",
-          fontSize,
-          fontWeight: 700,
-          boxShadow: "0 4px 14px rgba(37, 99, 235, 0.3)",
-        }}
-      >
-        N
-      </div>
+    <div className={`pb-logo pb-logo--${size}`} style={style}>
+      <img
+        className="pb-logo-img"
+        src={tone === "light" ? logoLight : logoDark}
+        alt="Property Broker Nagpur logo"
+        height={img}
+        style={{ height: img, width: "auto" }}
+      />
       <span
+        className="pb-logo-text"
         style={{
           fontFamily: "'Playfair Display', Georgia, serif",
           fontSize: text,
           fontWeight: 700,
-          color: "#1a3c5e",
+          color: tone === "light" ? "#ffffff" : "#1a3c5e",
         }}
       >
-        PropertyBroker
+        Property Broker Nagpur
       </span>
     </div>
   );

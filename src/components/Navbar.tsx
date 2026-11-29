@@ -41,9 +41,23 @@ export default function Navbar() {
       }}
     >
       <div className="navbar-content">
-        <div className="navbar-logo" onClick={() => navigate("/")}>
-          <Logo size="md" />
-        </div>
+        <a
+          href="/"
+          className="navbar-logo"
+          aria-label="Property Broker Nagpur - Home"
+          onClick={(e) => {
+            e.preventDefault();
+            setMobileMenuOpen(false);
+            if (location.pathname === "/") {
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            } else {
+              navigate("/");
+            }
+          }}
+          style={{ textDecoration: "none" }}
+        >
+          <Logo size="md" tone={isHome && !scrolled ? "light" : "dark"} />
+        </a>
 
         <div className="navbar-menu">
           {["Buy", "Rent", "Projects", "Developers"].map((item) => (

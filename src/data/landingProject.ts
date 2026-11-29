@@ -1,8 +1,10 @@
 // Content for the Ghogli land ad landing page (/ghogli-land).
+import { PHONE_NUMBER, PHONE_DISPLAY } from "../utils/contact";
+
 export const CONTACT = {
-  phone: "918459556429", // wa.me / tel format
-  display: "84595 56429",
-  tel: "tel:+918459556429",
+  phone: PHONE_NUMBER, // wa.me format, shared with the rest of the site
+  display: `${PHONE_DISPLAY.slice(0, 5)} ${PHONE_DISPLAY.slice(5)}`,
+  tel: `tel:+91${PHONE_DISPLAY}`,
 };
 
 export const PROJECT = {

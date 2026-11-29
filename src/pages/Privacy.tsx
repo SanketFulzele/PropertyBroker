@@ -91,7 +91,7 @@ export default function Privacy() {
           <div style={sectionStyle}>
             <h2 style={headingStyle}>1. Introduction</h2>
             <p style={textStyle}>
-              Welcome to Property Broker NGP. We value your privacy and are committed to protecting your personal information. This Privacy Policy explains how we collect, use, and safeguard your data when you use our website and services.
+              Welcome to Property Broker Nagpur. We value your privacy and are committed to protecting your personal information. This Privacy Policy explains how we collect, use, and safeguard your data when you use our website and services.
             </p>
           </div>
 

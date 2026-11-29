@@ -178,3 +178,10 @@
   .lp-btn--full-xs { width:auto; }
   .lp-kanal-card { padding:32px; }
 }
+
+/* centre tile content vertically as well as horizontally */
+.lp-stat { justify-content:center; text-align:center; }
+.lp-nearby { align-content:stretch; }
+.lp-stat .lp-icon { margin:0 auto 6px; }
+
+.lp-home-link { display:inline-flex; cursor:pointer; text-decoration:none; }

@@ -1,0 +1,15 @@
+.pb-logo { display:flex; align-items:center; gap:10px; }
+.pb-logo-img { display:block; flex:none; }
+.pb-logo-text { white-space:nowrap; line-height:1.1; letter-spacing:-0.2px; }
+@media (max-width:480px) {
+  .pb-logo { gap:8px; }
+  .pb-logo--md .pb-logo-img { height:38px !important; }
+  .pb-logo--md .pb-logo-text { font-size:15px !important; }
+  .pb-logo--sm .pb-logo-text { font-size:13.5px !important; }
+}
+
+/* very small screens: let the name wrap onto two lines inside the sticky headers */
+@media (max-width:420px) {
+  .navbar .pb-logo-text,
+  .lp-header .pb-logo-text { white-space:normal; max-width:118px; }
+}

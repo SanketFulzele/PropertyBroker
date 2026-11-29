@@ -79,7 +79,7 @@ export default function PropertyDetailsPage() {
   // Client-Side SEO Metadata Injection
   useEffect(() => {
     if (property) {
-      document.title = `${property.title} | ${property.locality}, Nagpur | PropertyBroker`;
+      document.title = `${property.title} | ${property.locality}, Nagpur | Property Broker Nagpur`;
       
       const updateMeta = (name: string, content: string, isProp = false) => {
         const selector = isProp ? `meta[property="${name}"]` : `meta[name="${name}"]`;
@@ -93,7 +93,7 @@ export default function PropertyDetailsPage() {
       };
 
       updateMeta("description", property.description);
-      updateMeta("og:title", `${property.title} | PropertyBroker`, true);
+      updateMeta("og:title", `${property.title} | Property Broker Nagpur`, true);
       updateMeta("og:description", property.description, true);
       updateMeta("og:image", property.image, true);
       updateMeta("og:url", window.location.href, true);
@@ -436,7 +436,7 @@ export default function PropertyDetailsPage() {
                 <div className="map-placeholder">
                   <div className="map-placeholder-icon">📍</div>
                   <span style={{ fontWeight: 700 }}>Map View Integration</span>
-                  <span style={{ fontSize: 12, color: "#94a3b8" }}>Coming soon to PropertyBroker details.</span>
+                  <span style={{ fontSize: 12, color: "#94a3b8" }}>Coming soon to Property Broker Nagpur details.</span>
                 </div>
               </div>
             </div>
@@ -452,7 +452,7 @@ export default function PropertyDetailsPage() {
                   {property.builder ? property.builder.charAt(0) : "P"}
                 </div>
                 <div>
-                  <div className="cta-builder-name">{property.builder || "PropertyBroker Elite"}</div>
+                  <div className="cta-builder-name">{property.builder || "Property Broker Nagpur"}</div>
                   <div className="cta-builder-title">Authorized Builder Partner</div>
                 </div>
               </div>
