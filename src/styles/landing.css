@@ -185,3 +185,11 @@
 .lp-stat .lp-icon { margin:0 auto 6px; }
 
 .lp-home-link { display:inline-flex; cursor:pointer; text-decoration:none; }
+
+/* gallery: tap-to-open */
+.lp-gallery figure { cursor:pointer; }
+.lp-zoom { position:absolute; inset:0; z-index:2; border:0; background:transparent; cursor:pointer; padding:0; -webkit-tap-highlight-color:transparent; }
+.lp-zoom-icon { position:absolute; top:10px; right:10px; display:grid; place-items:center; width:34px; height:34px; border-radius:10px; background:rgba(15,23,42,.55); color:#fff; backdrop-filter:blur(4px); }
+.lp-zoom:focus-visible { outline:3px solid #60a5fa; outline-offset:-3px; border-radius:18px; }
+.lp-gallery-more { display:flex; justify-content:center; margin-top:20px; }
+.lp-gallery-sec .lp-btn--white { background:var(--blue); color:#fff; }

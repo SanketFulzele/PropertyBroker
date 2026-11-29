@@ -46,12 +46,35 @@ export const DISTANCES = [
   { icon: "route", label: "Road Access", distance: "Pandhan" },
 ];
 
+// Every unique site photo (10 of the 11 supplied; one file was an exact duplicate).
+// Shown in the full-screen viewer, in this order.
+const photo = (name: string, alt: string, caption: string) => ({
+  src: `/ghogli/full/${name}.jpg`,
+  thumb: `/ghogli/t/${name}.jpg`,
+  alt,
+  caption,
+});
+
+export const PHOTOS = [
+  photo("road-touch", "Plots touching the road with boundary flags", "Road-touch land with boundary flags"),
+  photo("marked-plots", "Marked plots with flags", "Marked and measured plots"),
+  photo("hero", "Plots marked with coloured flags", "Plots marked with flags"),
+  photo("open-land", "Levelled open land", "Levelled, open land"),
+  photo("approach-road", "Approach road to the site", "Approach road"),
+  photo("boundary", "Boundary markers on the land", "Boundary markers in place"),
+  photo("land-tree", "Open land with boundary lines", "Open land with boundary lines"),
+  photo("tree-road", "Road with trees near the site", "Nearby road"),
+  photo("plot-markers", "Plot boundary markers on the ground", "Plot boundary markers"),
+  photo("road-building", "Road and surroundings near the site", "Road and surroundings"),
+];
+
+// Five photos shown in the page grid. `photo` is the index in PHOTOS that the viewer opens on.
 export const GALLERY = [
-  { src: "/ghogli/road-touch.jpg", alt: "Plots touching the road with boundary flags", caption: "Road-touch land with boundary flags" },
-  { src: "/ghogli/marked-plots.jpg", alt: "Marked plots with flags", caption: "Marked and measured plots" },
-  { src: "/ghogli/open-land.jpg", alt: "Levelled open land", caption: "Levelled, open land" },
-  { src: "/ghogli/approach-road.jpg", alt: "Approach road to the site", caption: "Approach road" },
-  { src: "/ghogli/boundary.jpg", alt: "Boundary markers on the land", caption: "Boundary markers in place" },
+  { src: "/ghogli/road-touch.jpg", photo: 0 },
+  { src: "/ghogli/marked-plots.jpg", photo: 1 },
+  { src: "/ghogli/open-land.jpg", photo: 3 },
+  { src: "/ghogli/approach-road.jpg", photo: 4 },
+  { src: "/ghogli/boundary.jpg", photo: 5 },
 ];
 
 export const KANALGAON = {

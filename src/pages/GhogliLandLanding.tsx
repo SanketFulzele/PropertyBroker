@@ -1,13 +1,14 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Phone, MessageCircle, MapPin } from "lucide-react";
+import { Phone, MessageCircle, MapPin, Expand, Images } from "lucide-react";
 import "../styles/landing.css";
 import LeadForm from "../components/LeadForm";
 import LandingIcon from "../components/LandingIcon";
+import PhotoLightbox from "../components/PhotoLightbox";
 import { Logo } from "../baseComponents";
 import { callHref, waHref, trackCall, trackWhatsApp } from "../utils/landingContact";
 import {
-  CONTACT, PROJECT, TRUST, BENEFITS, DISTANCES, GALLERY, KANALGAON, WA_MESSAGE_KANALGAON,
+  CONTACT, PROJECT, TRUST, BENEFITS, DISTANCES, GALLERY, PHOTOS, KANALGAON, WA_MESSAGE_KANALGAON,
 } from "../data/landingProject";
 
 function CallBtn({ className = "", label = "Call Now" }: { className?: string; label?: string }) {
@@ -27,6 +28,7 @@ function WaBtn({ className = "", label = "WhatsApp Us", message }: { className?:
 }
 
 export default function GhogliLandLanding() {
+  const [viewer, setViewer] = useState<number | null>(null);
   useEffect(() => {
     const prev = document.title;
     document.title = "3.5 Acres Land at Ghogli, Kalmeshwar – ₹48 Lakhs/Acre | Property Broker Nagpur";
@@ -139,12 +141,23 @@ export default function GhogliLandLanding() {
           <h2>Site Photos</h2>
           <p className="lp-lead">Real photos of the land at Ghogli.</p>
           <div className="lp-gallery">
-            {GALLERY.map((g, i) => (
-              <figure key={g.src} className={i === 0 ? "is-large" : undefined}>
-                <img src={g.src} alt={g.alt} loading="lazy" width={900} height={506} />
-                <figcaption>{g.caption}</figcaption>
-              </figure>
-            ))}
+            {GALLERY.map((g, i) => {
+              const p = PHOTOS[g.photo];
+              return (
+                <figure key={g.src} className={i === 0 ? "is-large" : undefined}>
+                  <img src={g.src} alt={p.alt} loading="lazy" width={900} height={506} />
+                  <figcaption>{p.caption}</figcaption>
+                  <button type="button" className="lp-zoom" onClick={() => setViewer(g.photo)} aria-label={`View photo: ${p.caption}`}>
+                    <span className="lp-zoom-icon"><Expand size={16} /></span>
+                  </button>
+                </figure>
+              );
+            })}
+          </div>
+          <div className="lp-gallery-more">
+            <button type="button" className="lp-btn lp-btn--white" onClick={() => setViewer(0)}>
+              <Images size={18} /> View All {PHOTOS.length} Photos
+            </button>
           </div>
           <p className="lp-note"><span className="lp-swipe">Swipe to see more →</span></p>
         </div>
@@ -193,6 +206,8 @@ export default function GhogliLandLanding() {
           <p><Link to="/privacy-policy">Privacy Policy</Link> · © {new Date().getFullYear()} Property Broker Nagpur</p>
         </div>
       </footer>
+
+      {viewer !== null && <PhotoLightbox photos={PHOTOS} startIndex={viewer} onClose={() => setViewer(null)} />}
 
       <nav className="lp-sticky" aria-label="Quick actions">
         <a href={callHref} onClick={trackCall}><Phone size={18} /> Call Now</a>

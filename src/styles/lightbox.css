@@ -1,0 +1,29 @@
+.lb { position:fixed; inset:0; z-index:1000; display:flex; flex-direction:column; background:rgba(8,13,28,.97); color:#fff; font-family:'DM Sans',sans-serif; overscroll-behavior:contain; }
+.lb-top { display:flex; align-items:center; justify-content:space-between; padding:calc(10px + env(safe-area-inset-top)) 14px 6px; }
+.lb-count { font-size:14px; font-weight:600; color:#bfdbfe; letter-spacing:.04em; }
+.lb-close { display:grid; place-items:center; width:46px; height:46px; border-radius:50%; border:0; background:rgba(255,255,255,.12); color:#fff; cursor:pointer; }
+.lb-close:hover { background:rgba(255,255,255,.22); }
+
+.lb-stage { position:relative; flex:1; min-height:0; overflow:hidden; touch-action:pan-y; user-select:none; -webkit-user-select:none; cursor:grab; }
+.lb-stage:active { cursor:grabbing; }
+.lb-track { display:flex; height:100%; will-change:transform; }
+.lb-slide { flex:0 0 100%; min-width:0; height:100%; display:flex; align-items:center; justify-content:center; padding:0 8px; }
+.lb-slide img { max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; border-radius:10px; -webkit-user-drag:none; pointer-events:none; }
+
+.lb-nav { position:absolute; top:50%; transform:translateY(-50%); display:none; place-items:center; width:48px; height:48px; border-radius:50%; border:0; background:rgba(255,255,255,.14); color:#fff; cursor:pointer; }
+.lb-nav:hover { background:rgba(37,99,235,.85); }
+.lb-nav--prev { left:14px; }
+.lb-nav--next { right:14px; }
+@media (hover:hover) and (pointer:fine) { .lb-nav { display:grid; } .lb-slide { padding:0 72px; } }
+
+.lb-caption { text-align:center; font-size:14.5px; font-weight:600; padding:10px 16px 8px; color:#e2e8f0; min-height:38px; }
+.lb-thumbs { display:flex; gap:8px; overflow-x:auto; padding:6px 14px calc(14px + env(safe-area-inset-bottom)); scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+.lb-thumbs::-webkit-scrollbar { display:none; }
+.lb-thumb { flex:0 0 auto; width:68px; height:48px; padding:0; border:2px solid transparent; border-radius:8px; overflow:hidden; background:#1e293b; opacity:.6; cursor:pointer; transition:opacity .2s, border-color .2s; }
+.lb-thumb img { display:block; width:100%; height:100%; object-fit:cover; }
+.lb-thumb.is-active { opacity:1; border-color:#60a5fa; }
+
+@media (min-width:768px) {
+  .lb-thumb { width:88px; height:60px; }
+  .lb-thumbs { justify-content:center; }
+}
