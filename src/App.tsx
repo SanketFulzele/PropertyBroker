@@ -13,10 +13,10 @@ import MetaPixel from "./components/MetaPixel";
 
 const GuidesPage = lazy(() => import("./pages/GuidesPage"));
 const GuideDetailPage = lazy(() => import("./pages/GuideDetailPage"));
-const BesaPlotsLanding = lazy(() => import("./pages/BesaPlotsLanding"));
+const GhogliLandLanding = lazy(() => import("./pages/GhogliLandLanding"));
 
 // Ad landing pages render without the site navbar, footer and floating WhatsApp button.
-const LANDING_ROUTES = ["/besa-plots"];
+const LANDING_ROUTES = ["/ghogli-land"];
 
 function Chrome({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation();
@@ -41,10 +41,10 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route
-          path="/besa-plots"
+          path="/ghogli-land"
           element={
             <Suspense fallback={<LazyFallback />}>
-              <BesaPlotsLanding />
+              <GhogliLandLanding />
             </Suspense>
           }
         />

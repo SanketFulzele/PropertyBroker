@@ -3,7 +3,7 @@ import emailjs from "@emailjs/browser";
 import { trackLead } from "../utils/analytics";
 import { PROJECT } from "../data/landingProject";
 
-export default function LeadForm({ id, source }: { id?: string; source: string }) {
+export default function LeadForm({ id, source, compact = false }: { id?: string; source: string; compact?: boolean }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [error, setError] = useState("");
@@ -31,7 +31,7 @@ export default function LeadForm({ id, source }: { id?: string; source: string }
         {
           name: name.trim(),
           phone: digits,
-          propertyType: `Plot - ${PROJECT.name} (Landing page)`,
+          propertyType: `Land - ${PROJECT.name} (Landing page)`,
           message: `Source: ${source}${utm ? ` | ${utm}` : ""}`,
         },
         import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
@@ -59,9 +59,13 @@ export default function LeadForm({ id, source }: { id?: string; source: string }
   }
 
   return (
-    <form className="lp-form" id={id} onSubmit={submit} noValidate>
-      <h3>Get Plot Details &amp; Price</h3>
-      <p className="lp-form-sub">Free site visit · No obligation</p>
+    <form className={`lp-form${compact ? " lp-form--compact" : ""}`} id={id} onSubmit={submit} noValidate>
+      {!compact && (
+        <>
+          <h3>Get Details &amp; Price</h3>
+          <p className="lp-form-sub">Free site visit · No obligation</p>
+        </>
+      )}
       <label>
         <span>Your Name</span>
         <input type="text" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Full name" />
@@ -72,7 +76,7 @@ export default function LeadForm({ id, source }: { id?: string; source: string }
       </label>
       {error && <p className="lp-error" role="alert">{error}</p>}
       <button type="submit" className="lp-btn lp-btn--primary lp-btn--full" disabled={status === "loading"}>
-        {status === "loading" ? "Sending…" : "Enquire Now"}
+        {status === "loading" ? "Sending…" : compact ? "Request Call Back" : "Enquire Now"}
       </button>
       <p className="lp-consent">By submitting, you agree to be contacted about this project.</p>
     </form>

@@ -1,45 +1,69 @@
-// All dummy content for the Besa ad landing page. Replace before going live.
-const img = (id: string, w: number) =>
-  `https://images.unsplash.com/${id}?w=${w}&q=70&auto=format&fit=crop`;
-
-export const PROJECT = {
-  name: "Besa Greens",
-  tagline: "Premium Residential Plots on Besa Road, Nagpur",
-  sub: "Ready-to-build, RERA-registered plots in a fast-growing corridor. Book a free site visit today.",
-  location: "Besa Road, Nagpur",
-  priceFrom: "₹14.9 Lakh",
-  plotSizes: "1,000 – 2,400 sq.ft.",
-  rera: "RERA No. P50000XXXXX (dummy)",
-  hero: img("photo-1507003211169-0a1dd7228f2d", 1200),
-  mapQuery: "Besa Road, Nagpur, Maharashtra",
+// Content for the Ghogli land ad landing page (/ghogli-land).
+export const CONTACT = {
+  phone: "918459556429", // wa.me / tel format
+  display: "84595 56429",
+  tel: "tel:+918459556429",
 };
 
+export const PROJECT = {
+  name: "Ghogli Agricultural Land",
+  headline: "3.5 Acres Agricultural Land at Ghogli, Kalmeshwar",
+  sub: "Just 1 km from Katol Highway and 27 km from Nagpur. Excellent location, good connectivity and ideal for investment.",
+  location: "Ghogli, Kalmeshwar, Nagpur",
+  area: "3.5 Acres",
+  price: "₹48 Lakhs / Acre",
+  mapsLink: "https://maps.app.goo.gl/GfCESPuwYBot2upT6",
+  mapQuery: "Ghogli, Kalmeshwar, Nagpur, Maharashtra",
+  hero: "/ghogli/hero.jpg",
+};
+
+export const WA_MESSAGE =
+  "Hello, I am interested in the 3.5 acre agricultural land at Ghogli, Kalmeshwar (₹48 Lakhs/Acre). Please share details and arrange a site visit.";
+
+export const WA_MESSAGE_KANALGAON =
+  "Hello, I am interested in the new NMRDA sanctioned layout at Mauza Kanalgaon. Please share plot details, EMI and finance options.";
+
 export const TRUST = [
-  { icon: "shield", label: "RERA Registered" },
-  { icon: "file", label: "Clear Title" },
-  { icon: "check", label: "NMRDA Approved" },
-  { icon: "key", label: "Ready Possession" },
+  { icon: "route", label: "Pandhan Road Touch" },
+  { icon: "navigation", label: "1 km from Katol Highway" },
+  { icon: "map", label: "27 km from Nagpur" },
+  { icon: "calendar", label: "Site Visit Available" },
 ];
 
 export const BENEFITS = [
-  { icon: "map", title: "Prime Besa Road Location", text: "Well connected to Nagpur city and the Ring Road corridor." },
-  { icon: "trend", title: "High Growth Potential", text: "A fast-developing area with strong appreciation outlook." },
-  { icon: "road", title: "Wide Internal Roads", text: "30 ft & 40 ft roads with proper drainage." },
-  { icon: "drop", title: "Water & Electricity", text: "Underground utilities and 24x7 water supply ready." },
-  { icon: "gate", title: "Gated & Secured", text: "Gated entry with landscaped open spaces." },
-  { icon: "bank", title: "Easy Bank Loans", text: "Home-loan friendly plots, approved by major banks." },
+  { icon: "map", title: "Excellent Location", text: "Ghogli, Kalmeshwar: 27 km from Nagpur and 5 km from Kalmeshwar." },
+  { icon: "route", title: "Good Connectivity", text: "Only 1 km from Katol Highway, with Pandhan road touch access." },
+  { icon: "trend", title: "Ideal for Investment", text: "3.5 acres at ₹48 Lakhs per acre, a solid land-bank opportunity." },
+  { icon: "calendar", title: "Easy Site Visit", text: "Call or WhatsApp us and we will arrange a visit at your convenience." },
 ];
 
-export const NEARBY = [
-  { icon: "school", label: "School", distance: "2 km" },
-  { icon: "hospital", label: "Hospital", distance: "5 km" },
-  { icon: "plane", label: "Airport", distance: "10 km" },
+export const DISTANCES = [
+  { icon: "navigation", label: "Katol Highway", distance: "1 km" },
+  { icon: "building", label: "Kalmeshwar", distance: "5 km" },
+  { icon: "landmark", label: "Nagpur", distance: "27 km" },
+  { icon: "route", label: "Road Access", distance: "Pandhan" },
 ];
 
 export const GALLERY = [
-  { src: img("photo-1500382017468-9049fed747ef", 700), alt: "Open green plotted land", caption: "Open, ready-to-build plots" },
-  { src: img("photo-1500530855697-b586d89ba3ee", 700), alt: "Plot layout at sunrise", caption: "Sunrise over the layout" },
-  { src: img("photo-1472214103451-9374bd1c798e", 700), alt: "Landscaped surroundings", caption: "Green, landscaped surroundings" },
-  { src: img("photo-1464822759023-fed622ff2c3b", 700), alt: "Scenic open views", caption: "Scenic open views" },
-  { src: img("photo-1560518883-ce09059eeffa", 700), alt: "Homes being built nearby", caption: "Growing neighbourhood" },
+  { src: "/ghogli/road-touch.jpg", alt: "Plots touching the road with boundary flags", caption: "Road-touch land with boundary flags" },
+  { src: "/ghogli/marked-plots.jpg", alt: "Marked plots with flags", caption: "Marked and measured plots" },
+  { src: "/ghogli/open-land.jpg", alt: "Levelled open land", caption: "Levelled, open land" },
+  { src: "/ghogli/approach-road.jpg", alt: "Approach road to the site", caption: "Approach road" },
+  { src: "/ghogli/boundary.jpg", alt: "Boundary markers on the land", caption: "Boundary markers in place" },
 ];
+
+export const KANALGAON = {
+  title: "New Layout Launched: Mauza Kanalgaon",
+  badges: [
+    { icon: "check", label: "NMRDA Sanctioned" },
+    { icon: "road", label: "80 ft Road Touch" },
+    { icon: "build", label: "Full Development" },
+    { icon: "calendar", label: "18-Month EMI" },
+    { icon: "bank", label: "Bank Finance Available" },
+  ],
+  near: [
+    { label: "Pipla D-Mart", distance: "1.5 km" },
+    { label: "Outer Ring Road", distance: "500 m" },
+    { label: "Wardha Road", distance: "1.5 km" },
+  ],
+};
