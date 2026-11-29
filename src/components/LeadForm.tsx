@@ -1,9 +1,8 @@
 import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import { trackLead } from "../utils/analytics";
-import { PROJECT } from "../data/landingProject";
 
-export default function LeadForm({ id, source, compact = false }: { id?: string; source: string; compact?: boolean }) {
+export default function LeadForm({ id, source, projectName, compact = false }: { id?: string; source: string; projectName: string; compact?: boolean }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [error, setError] = useState("");
@@ -31,7 +30,7 @@ export default function LeadForm({ id, source, compact = false }: { id?: string;
         {
           name: name.trim(),
           phone: digits,
-          propertyType: `Land - ${PROJECT.name} (Landing page)`,
+          propertyType: `${projectName} (Landing page)`,
           message: `Source: ${source}${utm ? ` | ${utm}` : ""}`,
         },
         import.meta.env.VITE_EMAILJS_PUBLIC_KEY,

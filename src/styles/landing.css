@@ -193,3 +193,26 @@
 .lp-zoom:focus-visible { outline:3px solid #60a5fa; outline-offset:-3px; border-radius:18px; }
 .lp-gallery-more { display:flex; justify-content:center; margin-top:20px; }
 .lp-gallery-sec .lp-btn--white { background:var(--blue); color:#fff; }
+
+/* ---- plain (photo-less) hero + new blocks for the two separate pages ---- */
+.lp-hero--plain { background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#0f172a 100%); }
+.lp-hero--plain::before { content:""; position:absolute; inset:0; opacity:.07; pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.3) 1px,transparent 1px); background-size:60px 60px; }
+.lp-hero--plain::after { content:""; position:absolute; width:520px; height:520px; right:-180px; top:-200px; border-radius:50%; pointer-events:none;
+  background:radial-gradient(circle,rgba(96,165,250,.28),transparent 70%); }
+.lp-price--text strong { font-size:clamp(18px,4.6vw,24px); }
+
+.lp-finance { display:grid; gap:12px; margin-top:20px; background:linear-gradient(135deg,var(--tint),#fff); border:1px solid #bfdbfe; border-radius:18px; padding:18px; }
+.lp-finance-item { display:flex; align-items:center; gap:14px; }
+.lp-finance-item .lp-icon { flex:none; background:#fff; border:1px solid #bfdbfe; }
+.lp-finance-item h3 { font-size:17px; margin-bottom:2px; }
+.lp-finance-item p { color:var(--muted); font-size:14px; }
+
+.lp-nearby--3 { grid-template-columns:repeat(3,1fr); max-width:760px; margin:0 auto; }
+.lp-nearby--3 .lp-stat { padding:22px 8px; }
+.lp-nearby--3 .lp-stat strong { font-size:clamp(20px,5vw,28px); }
+
+@media (min-width:768px) {
+  .lp-finance { grid-template-columns:1fr 1fr; padding:22px 26px; gap:24px; }
+  .lp-nearby--3 { grid-template-columns:repeat(3,1fr); }
+}

@@ -14,9 +14,10 @@ import MetaPixel from "./components/MetaPixel";
 const GuidesPage = lazy(() => import("./pages/GuidesPage"));
 const GuideDetailPage = lazy(() => import("./pages/GuideDetailPage"));
 const GhogliLandLanding = lazy(() => import("./pages/GhogliLandLanding"));
+const KanalgaonLanding = lazy(() => import("./pages/KanalgaonLanding"));
 
 // Ad landing pages render without the site navbar, footer and floating WhatsApp button.
-const LANDING_ROUTES = ["/ghogli-land"];
+const LANDING_ROUTES = ["/ghogli-land", "/kanalgaon-layout"];
 
 function Chrome({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation();
@@ -45,6 +46,14 @@ export default function App() {
           element={
             <Suspense fallback={<LazyFallback />}>
               <GhogliLandLanding />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/kanalgaon-layout"
+          element={
+            <Suspense fallback={<LazyFallback />}>
+              <KanalgaonLanding />
             </Suspense>
           }
         />

@@ -1,17 +1,18 @@
 import { trackContact, trackLead } from "./analytics";
-import { CONTACT, WA_MESSAGE } from "../data/landingProject";
+import { CONTACT } from "../data/landingShared";
 
 export const callHref = CONTACT.tel;
 
-export const waHref = (message: string = WA_MESSAGE) =>
+export const waHref = (message: string) =>
   `https://wa.me/${CONTACT.phone}?text=${encodeURIComponent(message)}`;
 
-export const trackCall = () => {
+// `page` identifies which landing page the click came from (e.g. "ghogli", "kanalgaon").
+export const trackCall = (page: string) => {
   trackContact({ method: "phone", source: "landing" });
-  trackLead({ method: "phone", source: "landing_call" });
+  trackLead({ method: "phone", source: `landing_${page}_call` });
 };
 
-export const trackWhatsApp = () => {
+export const trackWhatsApp = (page: string) => {
   trackContact({ method: "whatsapp", source: "landing" });
-  trackLead({ method: "whatsapp", source: "landing_whatsapp" });
+  trackLead({ method: "whatsapp", source: `landing_${page}_whatsapp` });
 };

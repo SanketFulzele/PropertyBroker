@@ -14,9 +14,9 @@ const Logo = ({
   style?: React.CSSProperties;
 }) => {
   const dimensions = {
-    sm: { img: 34, text: 15 },
-    md: { img: 46, text: 19 },
-    lg: { img: 54, text: 22 },
+    sm: { img: 40, text: 15 },
+    md: { img: 40, text: 18 },
+    lg: { img: 62, text: 22 },
   };
   const { img, text } = dimensions[size];
 
