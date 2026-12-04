@@ -1,16 +1,8 @@
 import { Link } from "react-router-dom";
-import { Phone, MessageCircle } from "lucide-react";
+import { Phone } from "lucide-react";
 import { Logo } from "../../baseComponents";
-import { CONTACT } from "../../data/landingShared";
+import WhatsAppIcon from "./WhatsAppIcon";
 import { callHref, waHref, trackCall, trackWhatsApp } from "../../utils/landingContact";
-
-export function CallBtn({ page, className = "", label = "Call Now" }: { page: string; className?: string; label?: string }) {
-  return (
-    <a href={callHref} onClick={() => trackCall(page)} className={`lp-btn lp-btn--primary ${className}`}>
-      <Phone size={18} /> {label}
-    </a>
-  );
-}
 
 export function WaBtn({ page, message, className = "", label = "WhatsApp Us" }: { page: string; message: string; className?: string; label?: string }) {
   return (
@@ -21,7 +13,7 @@ export function WaBtn({ page, message, className = "", label = "WhatsApp Us" }: 
       onClick={() => trackWhatsApp(page)}
       className={`lp-btn lp-btn--wa ${className}`}
     >
-      <MessageCircle size={18} /> {label}
+      <WhatsAppIcon size={20} /> {label}
     </a>
   );
 }
@@ -34,26 +26,11 @@ export function HomeLogoLink({ style }: { style?: React.CSSProperties }) {
   );
 }
 
-export function LandingHeader({ page, waMessage }: { page: string; waMessage: string }) {
+// Header is just the logo (links to the homepage); contact options live in the form, final section and mobile bar.
+export function LandingHeader() {
   return (
     <header className="lp-header">
       <HomeLogoLink />
-      <div className="lp-header-actions">
-        <a
-          href={waHref(waMessage)}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => trackWhatsApp(page)}
-          className="lp-icon-btn lp-icon-btn--wa"
-          aria-label="WhatsApp us"
-        >
-          <MessageCircle size={20} />
-        </a>
-        <a href={callHref} onClick={() => trackCall(page)} className="lp-btn lp-btn--primary lp-btn--sm">
-          <Phone size={16} /> <span className="lp-hide-xs">{CONTACT.display}</span>
-          <span className="lp-show-xs">Call</span>
-        </a>
-      </div>
     </header>
   );
 }
@@ -66,7 +43,7 @@ export function FinalCta({ page, waMessage, title, text }: { page: string; waMes
         <p>{text}</p>
         <div className="lp-cta-row lp-cta-row--center">
           <a href={callHref} onClick={() => trackCall(page)} className="lp-btn lp-btn--white">
-            <Phone size={18} /> Call {CONTACT.display}
+            <Phone size={18} /> Call Now
           </a>
           <WaBtn page={page} message={waMessage} label="WhatsApp Us" />
         </div>
@@ -96,7 +73,7 @@ export function StickyBar({ page, waMessage }: { page: string; waMessage: string
         <Phone size={18} /> Call Now
       </a>
       <a href={waHref(waMessage)} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsApp(page)} className="is-wa">
-        <MessageCircle size={18} /> WhatsApp
+        <WhatsAppIcon size={20} /> WhatsApp
       </a>
     </nav>
   );

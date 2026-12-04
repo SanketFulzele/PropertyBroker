@@ -3,8 +3,7 @@ import { MapPin } from "lucide-react";
 import "../styles/landing.css";
 import LeadForm from "../components/LeadForm";
 import LandingIcon from "../components/LandingIcon";
-import { CallBtn, WaBtn, LandingHeader, LandingFooter, FinalCta, StickyBar } from "../components/landing/LandingParts";
-import { CONTACT } from "../data/landingShared";
+import { LandingHeader, LandingFooter, FinalCta, StickyBar } from "../components/landing/LandingParts";
 import { GHOGLI as G, GHOGLI_TRUST, GHOGLI_BENEFITS, GHOGLI_DISTANCES } from "../data/ghogliLand";
 
 export default function GhogliLandLanding() {
@@ -16,7 +15,7 @@ export default function GhogliLandLanding() {
 
   return (
     <div className="lp">
-      <LandingHeader page={G.page} waMessage={G.waMessage} />
+      <LandingHeader />
 
       <section className="lp-hero lp-hero--plain">
         <div className="lp-wrap lp-hero-grid">
@@ -35,14 +34,7 @@ export default function GhogliLandLanding() {
             </ul>
           </div>
 
-          <div className="lp-contact-card" id="enquire">
-            <h3>Talk to Us Today</h3>
-            <p className="lp-form-sub">Contact us for details and a site visit</p>
-            <CallBtn page={G.page} className="lp-btn--full lp-btn--lg" label={`Call ${CONTACT.display}`} />
-            <WaBtn page={G.page} message={G.waMessage} className="lp-btn--full lp-btn--lg" label="Chat on WhatsApp" />
-            <div className="lp-or"><span>or get a call back</span></div>
-            <LeadForm source={G.page} projectName={G.leadName} compact />
-          </div>
+          <LeadForm id="enquire" source={G.page} projectName={G.leadName} title="Get Land Details & Site Visit" subtitle="Share your details and we will call you back" />
         </div>
       </section>
 

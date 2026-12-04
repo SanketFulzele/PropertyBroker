@@ -78,7 +78,7 @@ export default function Navbar() {
             style={{ background: "none", border: "none", cursor: "pointer" }}
           >
             <Phone size={18} />
-            <span>99-2121-5145</span>
+            <span>Call Now</span>
           </button>
 
           <button

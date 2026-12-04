@@ -38,17 +38,26 @@
     }
   }
 
+  /* Wide, easy-to-grab scrollbar */
+  html { scrollbar-width: auto; scrollbar-color: #94a3b8 #e2e8f0; }
+
   ::-webkit-scrollbar {
-    width: 6px;
+    width: 16px;
+    height: 16px;
   }
 
   ::-webkit-scrollbar-track {
-    background: #f1f5f9;
+    background: #e2e8f0;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #cbd5e1;
-    border-radius: 3px;
+    background: #94a3b8;
+    border-radius: 10px;
+    border: 3px solid #e2e8f0;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2563eb;
   }
 
   /* Range Slider Native Thumbs Overrides */

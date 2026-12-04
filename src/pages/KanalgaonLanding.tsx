@@ -4,11 +4,10 @@ import "../styles/landing.css";
 import LeadForm from "../components/LeadForm";
 import LandingIcon from "../components/LandingIcon";
 import PhotoLightbox from "../components/PhotoLightbox";
-import { CallBtn, WaBtn, LandingHeader, LandingFooter, FinalCta, StickyBar } from "../components/landing/LandingParts";
+import { LandingHeader, LandingFooter, FinalCta, StickyBar } from "../components/landing/LandingParts";
 import {
   KANAL as K, KANAL_TRUST, KANAL_BENEFITS, KANAL_FINANCE, KANAL_DISTANCES, PHOTOS, GALLERY,
 } from "../data/kanalgaonLayout";
-import { CONTACT } from "../data/landingShared";
 
 export default function KanalgaonLanding() {
   const [viewer, setViewer] = useState<number | null>(null);
@@ -21,7 +20,7 @@ export default function KanalgaonLanding() {
 
   return (
     <div className="lp">
-      <LandingHeader page={K.page} waMessage={K.waMessage} />
+      <LandingHeader />
 
       <section className="lp-hero">
         <img className="lp-hero-img" src={K.hero} alt="" fetchPriority="high" width={1280} height={720} />
@@ -42,14 +41,7 @@ export default function KanalgaonLanding() {
             </ul>
           </div>
 
-          <div className="lp-contact-card" id="enquire">
-            <h3>Get Plot Details &amp; Price</h3>
-            <p className="lp-form-sub">For more information, call us</p>
-            <CallBtn page={K.page} className="lp-btn--full lp-btn--lg" label={`Call ${CONTACT.display}`} />
-            <WaBtn page={K.page} message={K.waMessage} className="lp-btn--full lp-btn--lg" label="Chat on WhatsApp" />
-            <div className="lp-or"><span>or get a call back</span></div>
-            <LeadForm source={K.page} projectName={K.leadName} compact />
-          </div>
+          <LeadForm id="enquire" source={K.page} projectName={K.leadName} title="Get Plot Details & Price" subtitle="Share your details and we will call you back" />
         </div>
       </section>
 

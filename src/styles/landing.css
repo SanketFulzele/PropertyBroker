@@ -216,3 +216,7 @@
   .lp-finance { grid-template-columns:1fr 1fr; padding:22px 26px; gap:24px; }
   .lp-nearby--3 { grid-template-columns:repeat(3,1fr); }
 }
+
+.lp-form label em { font-style:normal; font-weight:400; color:var(--muted); }
+.lp-header { min-height:56px; }
+.lp-btn--wa svg, .lp-sticky a svg { flex:none; }

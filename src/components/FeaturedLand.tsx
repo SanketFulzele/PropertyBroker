@@ -1,4 +1,5 @@
-import { MapPin, Phone, MessageCircle, ArrowRight, Trees } from "lucide-react";
+import { MapPin, Phone, ArrowRight, Trees } from "lucide-react";
+import WhatsAppIcon from "./landing/WhatsAppIcon";
 import "../styles/featuredLand.css";
 import { SectionHeader } from "../baseComponents";
 import { CONTACT } from "../data/landingShared";
@@ -105,7 +106,7 @@ export default function FeaturedLand() {
                     <Phone size={18} /> Call
                   </a>
                   <a className="fl-btn fl-btn--wa" href={waHref(l.waMessage)} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsApp(`home_${l.page}`)} aria-label={`WhatsApp about ${l.location}`}>
-                    <MessageCircle size={18} /> WhatsApp
+                    <WhatsAppIcon size={18} /> WhatsApp
                   </a>
                 </div>
               </div>
