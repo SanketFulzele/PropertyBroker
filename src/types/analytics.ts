@@ -35,7 +35,8 @@ export interface TrackContactParams {
     | "hero"
     | "filter_page"
     | "guides"
-    | "landing";
+    | "landing"
+    | "about";
   propertyId?: string;
   propertyName?: string;
 }
